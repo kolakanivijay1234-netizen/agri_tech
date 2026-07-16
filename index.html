@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agri & Tech Direct</title>
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- QR Code Generator -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans min-h-screen flex flex-col">
+
+    <!-- Navigation Header -->
+    <header class="bg-white border-b shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-green-800 font-bold text-xl cursor-pointer" onclick="navigate('home')">
+                <i data-lucide="sprout"></i> Agri & Tech
+            </div>
+            <nav class="hidden md:flex gap-6 font-medium text-sm text-stone-600">
+                <button onclick="navigate('farmer')" class="hover:text-green-700">Farmer</button>
+                <button onclick="navigate('buyer')" class="hover:text-green-700">Buyer</button>
+                <button onclick="navigate('engineer')" class="hover:text-blue-700">Engineer</button>
+                <button onclick="navigate('talents')" class="hover:text-blue-700">Hire Talents</button>
+                <button onclick="navigate('admin')" class="hover:text-red-700 text-xs bg-red-50 px-2 rounded hidden" id="nav-admin">Admin Alerts</button>
+            </nav>
+            <div class="flex items-center gap-4">
+                <button onclick="logout()" id="nav-logout" class="hidden text-sm font-bold text-red-600">Logout</button>
+                <button onclick="navigate('auth')" id="nav-login" class="text-sm font-bold bg-green-600 text-white px-4 py-2 rounded-lg">Sign In / Join</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- VIEWS -->
+    <main class="flex-1 p-4 max-w-5xl mx-auto w-full">
+
+        <!-- 1. HOME VIEW -->
+        <div id="view-home" class="view active text-center py-20">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Connect Directly. <br><span class="text-orange-500">Eliminate Middlemen.</span></h1>
+            <p class="text-lg text-stone-600 mb-10">Marketplace for Farmers, Buyers, and Engineering Talents.</p>
+            <div class="flex justify-center gap-4">
+                <button onclick="navigate('farmer')" class="bg-orange-500 text-white px-6 py-3 rounded-xl font-bold shadow flex items-center gap-2"><i data-lucide="tractor"></i> Sell Crops</button>
+                <button onclick="navigate('engineer')" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold shadow flex items-center gap-2"><i data-lucide="briefcase"></i> Post Talent</button>
+            </div>
+        </div>
+
+        <!-- 2. AUTH / SIGN UP VIEW -->
+        <div id="view-auth" class="view hidden max-w-md mx-auto bg-white p-8 rounded-2xl shadow-sm border border-stone-200">
+            <h2 class="text-2xl font-bold text-center mb-6">Sign In / Register</h2>
+            <form id="auth-form" class="space-y-4">
+                <input type="text" id="auth-name" placeholder="Full Name" class="w-full p-3 border rounded-lg" required>
+                <input type="text" id="auth-phone" placeholder="Phone Number" class="w-full p-3 border rounded-lg" required>
+                <select id="auth-role" class="w-full p-3 border rounded-lg" required>
+                    <option value="farmer">I am a Farmer</option>
+                    <option value="buyer">I am a Buyer</option>
+                    <option value="engineer">I am an Engineer</option>
+                    <option value="recruiter">I am a Recruiter</option>
+                </select>
+
+                <!-- QR Payment Section -->
+                <div class="bg-orange-50 p-4 rounded-xl border border-orange-200 mt-4 text-center">
+                    <p class="font-bold text-orange-900 mb-2">Platform Fee: ₹50</p>
+                    <div id="qr-container" class="bg-white p-2 inline-block rounded-xl shadow-sm mb-3"></div>
+                    <p class="text-sm font-medium text-stone-600 mb-2">UPI: 9014752539-e352@ybl</p>
+                    <input type="text" id="auth-utr" placeholder="Enter Transaction UTR ID" class="w-full p-3 border rounded-lg text-sm" required>
+                </div>
+
+                <button type="submit" class="w-full bg-green-600 text-white font-bold py-3 rounded-xl shadow mt-4">Pay ₹50 & Register</button>
+            </form>
+        </div>
+
+        <!-- 3. FARMER CROP POSTING -->
+        <div id="view-farmer" class="view hidden max-w-md mx-auto bg-white p-8 rounded-2xl shadow-sm border border-stone-200">
+            <h2 class="text-2xl font-bold mb-6 text-green-800">List Your Crop</h2>
+            <form id="crop-form" class="space-y-4">
+                <input type="text" id="crop-name" placeholder="Crop Type (e.g. Paddy)" class="w-full p-3 border rounded-lg" required>
+                <input type="text" id="crop-location" placeholder="Village / Location" class="w-full p-3 border rounded-lg" required>
+                <input type="number" id="crop-price" placeholder="Expected Price (₹ per Quintal)" class="w-full p-3 border rounded-lg" required>
+                <input type="number" id="crop-moisture" placeholder="Moisture Level %" class="w-full p-3 border rounded-lg" required>
+                <button type="submit" class="w-full bg-green-600 text-white font-bold py-3 rounded-xl shadow">Publish Crop</button>
+            </form>
+        </div>
+
+        <!-- 4. BUYER MARKETPLACE -->
+        <div id="view-buyer" class="view hidden">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-2"><i data-lucide="shopping-cart"></i> Crop Marketplace</h2>
+            <div id="crop-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- 5. ENGINEER POSTING -->
+        <div id="view-engineer" class="view hidden max-w-md mx-auto bg-white p-8 rounded-2xl shadow-sm border border-stone-200">
+            <h2 class="text-2xl font-bold mb-6 text-blue-800">Post Engineering Talent</h2>
+            <form id="engineer-form" class="space-y-4">
+                <input type="text" id="eng-category" placeholder="Category (e.g. Software, Mechanical)" class="w-full p-3 border rounded-lg" required>
+                <input type="text" id="eng-skills" placeholder="Core Skills (e.g. React, CAD, Wiring)" class="w-full p-3 border rounded-lg" required>
+                <input type="number" id="eng-experience" placeholder="Years of Experience" class="w-full p-3 border rounded-lg" required>
+                <button type="submit" class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl shadow">Publish Profile</button>
+            </form>
+        </div>
+
+        <!-- 6. TALENTS DIRECTORY -->
+        <div id="view-talents" class="view hidden">
+            <h2 class="text-3xl font-bold mb-6 flex items-center gap-2"><i data-lucide="users"></i> Hire Engineers</h2>
+            <div id="talent-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- 7. ADMIN DASHBOARD -->
+        <div id="view-admin" class="view hidden">
+            <h2 class="text-3xl font-bold mb-6 text-red-600 flex items-center gap-2"><i data-lucide="shield-alert"></i> Immediate Admin Alerts</h2>
+            <div id="notification-list" class="space-y-3 bg-white p-6 rounded-2xl shadow-sm"></div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

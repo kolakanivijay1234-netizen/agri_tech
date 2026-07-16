@@ -1,0 +1,20 @@
+/* Base simple rules */
+.view {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.view.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Fix inputs outline */
+input:focus, select:focus {
+    outline: none;
+    border-color: #16a34a; /* Green 600 */
+}
